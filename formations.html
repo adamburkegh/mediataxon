@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Formations: Technical Mediation, Sphere Formation, and Participatory Circulation</title>
+<style>
+:root{
+  --color-background-primary:#ffffff;
+  --color-background-secondary:#f7f7f8;
+  --color-border-tertiary:#d8d8dc;
+  --color-border-secondary:#c2c2c8;
+  --color-text-primary:#1f2328;
+  --color-text-secondary:#5f646d;
+  --color-text-tertiary:#8a8f98;
+  --border-radius-lg:12px;
+  --font-sans:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){
+:root{
+  --color-background-primary:#111214;
+  --color-background-secondary:#191b1f;
+  --color-border-tertiary:#34373d;
+  --color-border-secondary:#474a52;
+  --color-text-primary:#f0f2f5;
+  --color-text-secondary:#b4bac4;
+  --color-text-tertiary:#858c98;
+}}
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:var(--color-background-primary);font-family:var(--font-sans);color:var(--color-text-primary)}
+.panel{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px;margin-bottom:14px}
+.panel-label{font-size:12px;font-weight:600;color:var(--color-text-secondary);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.radar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:7px}
+.rcard{border:1.5px solid var(--color-border-tertiary);border-radius:9px;padding:6px 4px 4px;background:var(--color-background-secondary)}
+.rcard-name{font-size:10.5px;font-weight:600;color:var(--color-text-primary);text-align:center;line-height:1.15;margin-bottom:1px;min-height:24px;display:flex;align-items:center;justify-content:center}
+.rcard-tag{font-size:9px;text-align:center;margin-bottom:1px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.toolbar label{font-size:12px;color:var(--color-text-secondary)}
+.toolbar select,.toolbar input{font-size:12px}
+.axis-legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin-bottom:10px}
+.adot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px;vertical-align:middle}
+.alabel{font-size:11px;color:var(--color-text-secondary)}
+.cluster-legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px}
+.clabel{font-size:11px;color:var(--color-text-secondary);line-height:1.4;max-width:100%}
+.cdot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:middle}
+.note{font-size:11px;color:var(--color-text-secondary);line-height:1.45;max-width:1080px}
+.note strong{color:var(--color-text-primary)}
+.theory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.theory-card{border:1px solid var(--color-border-tertiary);border-radius:9px;padding:9px;background:var(--color-background-secondary)}
+.theory-card h3{font-size:12px;margin:0 0 5px;color:var(--color-text-primary)}
+.theory-card p{font-size:11px;line-height:1.45;margin:0;color:var(--color-text-secondary)}
+.flow{font-size:13px;font-weight:600;line-height:1.5;text-align:center;padding:8px;border:1px dashed var(--color-border-secondary);border-radius:9px;background:var(--color-background-secondary)}
+.axis-table{width:100%;border-collapse:collapse;font-size:11px}
+.axis-table th{text-align:left;padding:5px 6px;border-bottom:1px solid var(--color-border-secondary);color:var(--color-text-secondary);font-weight:600;white-space:nowrap}
+.axis-table td{padding:4px 6px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:top}
+.axis-table td.dim{color:var(--color-text-secondary)}
+.data-table{width:100%;border-collapse:collapse;font-size:11px}
+.data-table th{text-align:left;padding:5px 6px;border-bottom:1px solid var(--color-border-secondary);color:var(--color-text-secondary);font-weight:600;white-space:nowrap;cursor:pointer;user-select:none}
+.data-table th:hover{color:var(--color-text-primary)}
+.data-table th.sorted{color:var(--color-text-primary)}
+.data-table td{padding:4px 6px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);white-space:nowrap;vertical-align:top}
+.data-table td.num{text-align:right;font-variant-numeric:tabular-nums;color:var(--color-text-secondary)}
+.data-table td.year{text-align:right;font-variant-numeric:tabular-nums}
+.data-table td.rationale{white-space:normal;color:var(--color-text-secondary);font-size:10.5px;max-width:320px}
+.data-table tr:hover td{background:var(--color-background-secondary)}
+.sort-arrow{font-size:9px;margin-left:2px;opacity:0.5}
+.year-note{font-size:10px;color:var(--color-text-tertiary);margin-top:6px;line-height:1.35}
+svg text{font-family:var(--font-sans,sans-serif)}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <label>theory lens</label>
+  <select id="lensSelect" onchange="runAll()">
+    <option value="all">synthesis: all axes</option>
+    <option value="Simondon">Simondon: technical mediation</option>
+    <option value="Sloterdijk">Sloterdijk: sphere formation</option>
+    <option value="Jenkins">Jenkins: participatory circulation</option>
+  </select>
+  <label style="margin-left:12px">k clusters</label>
+  <input type="range" min="2" max="10" value="6" id="kSlider" step="1" style="width:90px">
+  <span id="kVal" style="font-size:13px;font-weight:600;min-width:16px">6</span>
+  <label style="margin-left:12px">sort radars</label>
+  <select id="sortBy" onchange="renderRadars()">
+    <option value="name">name</option>
+    <option value="cluster">cluster</option>
+    <option value="year">year of invention</option>
+  </select>
+</div>
+
+<div class="axis-legend" id="axisLegend"></div>
+
+<div class="panel">
+  <div class="panel-label">Analytical notes</div>
+  <div class="note">
+    <strong>Unit of analysis:</strong> each item is treated as a <em>media formation</em>: a recurring configuration of technical objects, users, practices, institutions, and environments, rather than a device, genre, or content item considered alone.
+    <strong>Interpretation:</strong> each theoretical dimension is scored from 1 to 10, with the right-hand endpoint of the axis label indicating the high score. The scores are ordinal, interpretive, and provisional; they are intended for conceptual comparison rather than empirical measurement.
+    <strong>Clustering:</strong> the theory-lens menu recalculates similarity using only the axes associated with Simondon, Sloterdijk, Jenkins, or the full synthesis. Descriptive metadata—modality, granularity, temporality, and year—remains visible in the table but is not used in clustering. High scores are not inherently desirable.
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-label">Theoretical architecture</div>
+  <div class="theory-grid">
+    <div class="theory-card">
+      <h3>Simondon — technical mediation</h3>
+      <p>Media are analysed as technical formations that connect heterogeneous milieus, transform signals and relations, and sometimes organise the conditions of their own functioning.</p>
+    </div>
+    <div class="theory-card">
+      <h3>Sloterdijk — sphere formation</h3>
+      <p>Media are analysed as interiors, atmospheres, membranes, and forms of co-presence through which individual and collective life becomes inhabitable.</p>
+    </div>
+    <div class="theory-card">
+      <h3>Jenkins — participatory circulation</h3>
+      <p>Media are analysed as cultural systems in which participants create, pool knowledge, remix materials, and move content across platforms and contexts.</p>
+    </div>
+  </div>
+  <div class="flow" style="margin-top:8px">technical mediation ⇄ sphere formation ⇄ participatory circulation</div>
+  <div class="note" style="margin-top:7px">The relation is recursive rather than linear: technical arrangements condition the spheres people can inhabit; inhabited spheres organise participation; participatory practices can reconfigure both technical systems and their boundaries.</div>
+</div>
+
+<div class="panel">
+  <div class="panel-label">Axis definitions</div>
+  <div style="overflow-x:auto">
+    <table class="axis-table" id="axisTable"></table>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-label">Media-formation radars</div>
+  <div class="radar-grid" id="radarGrid"></div>
+</div>
+
+<div class="panel">
+  <div class="panel-label">Force-directed clusters under the active theory lens</div>
+  <svg id="forceSvg" width="100%" viewBox="0 0 760 420" style="display:block"></svg>
+  <div class="cluster-legend" id="clusterLegend"></div>
+</div>
+
+<div class="panel">
+  <div class="panel-label">
+    <span>Data table</span>
+    <span style="font-size:10px;font-weight:400;color:var(--color-text-tertiary)">click column headers to sort</span>
+  </div>
+  <div style="overflow-x:auto">
+    <table class="data-table" id="dataTable">
+      <thead id="dataHead"></thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+  <div class="year-note">† Year is approximate or contested. Ancient dates use BCE convention. Modality, granularity, and temporality are descriptive metadata and are not used in clustering. Scores are interpretive, provisional, and should be recalibrated for a specific research question or corpus.</div>
+</div>
+
+<div class="panel">
+  <div class="panel-label">Reference anchors for the theoretical framework</div>
+  <div class="note">
+    Simondon, G. (2017). <em>On the mode of existence of technical objects</em> (C. Malaspina &amp; J. Rogove, Trans.). Univocal Publishing. (Original work published 1958). &nbsp;
+    Sloterdijk, P. (2011). <em>Bubbles: Spheres I—Microspherology</em> (W. Hoban, Trans.). Semiotext(e). (Original work published 1998). &nbsp;
+    Sloterdijk, P. (2016). <em>Foams: Spheres III—Plural spherology</em> (W. Hoban, Trans.). Semiotext(e). (Original work published 2004). &nbsp;
+    Jenkins, H. (2006). <em>Convergence culture: Where old and new media collide</em>. New York University Press. &nbsp;
+    Jenkins, H., Ford, S., &amp; Green, J. (2013). <em>Spreadable media: Creating value and meaning in a networked culture</em>. New York University Press.
+  </div>
+</div>
+
+<script src="media.js"></script>
+<script src="data-formations.js"></script>
+<script>
+// ── Bridge from shared data files ──────────────────────────────────────────
+const AXES = window.FORMATION_AXES.map(ax => ({
+  ...ax,
+  family: ax.family === 'Simondon'   ? 'Simondon — technical mediation'     :
+          ax.family === 'Sloterdijk' ? 'Sloterdijk — sphere formation'       :
+                                       'Jenkins — participatory circulation',
+}));
+const FAMILY_COLORS = window.FORMATION_FAMILY_COLORS;
+
+const MEDIA_DATA = window.MEDIA_LIST
+  .filter(m => window.FORMATION_SCORES[m.id])
+  .map(m => {
+    const scores = window.FORMATION_SCORES[m.id];
+    const meta   = window.FORMATION_META[m.id] || {};
+    return {
+      name:        m.name,
+      tag:         meta.tag         || m.tag,
+      year:        m.year,
+      yearNote:    m.yearNote       || '',
+      rationale:   m.rationale      || '',
+      modality:    meta.modality    || '—',
+      granularity: meta.granularity || '—',
+      temporality: meta.temporality || '—',
+      vals: AXES.map(ax => scores[ax.key] || 0),
+    };
+  });
+
+const MEDIA = MEDIA_DATA.map(d => ({ name: d.name, tag: d.tag, year: d.year, vals: d.vals }));
+// ───────────────────────────────────────────────────────────────────────────
+
+const CLUSTER_COLORS=['#534AB7','#0F6E56','#993C1D','#185FA5','#854F0B','#993556','#1D6B8A','#7B6A00','#3C6B3C','#6A3C6B'];
+const TAG_COLORS={
+  'inscriptive formation':'#993556',
+  'bounded textual formation':'#534AB7',
+  'reciprocal correspondence':'#7B6A00',
+  'reproducible public press':'#534AB7',
+  'reproducible image circulation':'#993556',
+  'curated spatial sphere':'#185FA5',
+  'live co-presence':'#185FA5',
+  'recorded media':'#854F0B',
+  'broadcast formation':'#854F0B',
+  'networked recorded media':'#854F0B',
+  'reciprocal telecommunication':'#1D6B8A',
+  'networked publishing':'#1D6B8A',
+  'networked knowledge commons':'#0F6E56',
+  'networked community':'#0F6E56',
+  'algorithmic platform':'#993C1D',
+  'algorithmic circulation':'#993C1D',
+  'live platform':'#993C1D',
+  'ludic world':'#0F6E56',
+  'immersive world':'#0F6E56',
+  'generative interface':'#993C1D'
+};
+
+function activeAxisIndices(){
+  const lens=document.getElementById('lensSelect')?.value || 'all';
+  if(lens==='all') return AXES.map((_,i)=>i);
+  return AXES.map((ax,i)=>ax.family.startsWith(lens)?i:null).filter(i=>i!==null);
+}
+
+function dist(a,b,indices=activeAxisIndices()){
+  return Math.sqrt(indices.reduce((s,i)=>s+(a[i]-b[i])**2,0));
+}
+
+function chooseCentroids(data,k,indices){
+  const centroids=[];
+  let first=0;
+  data.forEach((d,i)=>{ if(d.year < data[first].year) first=i; });
+  centroids.push([...data[first].vals]);
+  while(centroids.length<k){
+    let bestIndex=0,bestScore=-1;
+    data.forEach((d,i)=>{
+      const minD=Math.min(...centroids.map(c=>dist(d.vals,c,indices)));
+      if(minD>bestScore){bestScore=minD;bestIndex=i;}
+    });
+    centroids.push([...data[bestIndex].vals]);
+  }
+  return centroids;
+}
+
+function kmeans(data,k,iters=150,indices=activeAxisIndices()){
+  let centroids=chooseCentroids(data,k,indices);
+  let assignments=new Array(data.length).fill(-1);
+  for(let iter=0;iter<iters;iter++){
+    let changed=false;
+    data.forEach((d,i)=>{
+      let best=0,bestD=Infinity;
+      centroids.forEach((c,ci)=>{const dd=dist(d.vals,c,indices);if(dd<bestD){bestD=dd;best=ci;}});
+      if(best!==assignments[i]){assignments[i]=best;changed=true;}
+    });
+    const next=centroids.map((c,ci)=>{
+      const members=data.filter((_,i)=>assignments[i]===ci);
+      if(!members.length)return c;
+      return AXES.map((_,ai)=>members.reduce((s,m)=>s+m.vals[ai],0)/members.length);
+    });
+    centroids=next;
+    if(!changed)break;
+  }
+  return assignments;
+}
+
+let assignments=[];
+let K=6;
+const N=AXES.length;
+const RS=112,RCX=RS/2,RCY=RS/2+1,RR=39;
+
+function radarSVG(item,cc){
+  const vis=activeAxisIndices();
+  const n=vis.length;
+  const pts=vis.map((ai,j)=>{const a=(Math.PI*2*j/n)-Math.PI/2;return[RCX+(item.vals[ai]/10)*RR*Math.cos(a),RCY+(item.vals[ai]/10)*RR*Math.sin(a)];});
+  const ends=vis.map((_,j)=>{const a=(Math.PI*2*j/n)-Math.PI/2;return[RCX+RR*Math.cos(a),RCY+RR*Math.sin(a)];});
+  const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+  const gc=isDark?'rgba(255,255,255,0.08)':'rgba(0,0,0,0.08)';
+  const ac=isDark?'rgba(255,255,255,0.12)':'rgba(0,0,0,0.12)';
+  const tc=isDark?'rgba(255,255,255,0.34)':'rgba(0,0,0,0.38)';
+  let rings='';
+  [0.25,0.5,0.75,1].forEach(f=>{
+    const rp=vis.map((_,j)=>{const a=(Math.PI*2*j/n)-Math.PI/2;return[RCX+RR*f*Math.cos(a),RCY+RR*f*Math.sin(a)];});
+    rings+=`<polygon points="${rp.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${gc}" stroke-width="0.5"/>`;
+  });
+  const axlines=ends.map(([x,y],j)=>{
+    const ai=vis[j];
+    const a=(Math.PI*2*j/n)-Math.PI/2;
+    const lx=(RCX+(RR+12)*Math.cos(a)).toFixed(1),ly=(RCY+(RR+12)*Math.sin(a)+2).toFixed(1);
+    return `<line x1="${RCX}" y1="${RCY}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${ac}" stroke-width="0.5"/>
+    <text x="${lx}" y="${ly}" text-anchor="middle" font-size="4.7" fill="${tc}">${AXES[ai].short}</text>`;
+  }).join('');
+  const poly=`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${cc}28" stroke="${cc}" stroke-width="1"/>`;
+  const dots=pts.map(([x,y])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.25" fill="${cc}"/>`).join('');
+  return `<svg width="${RS}" height="${RS+16}" viewBox="-14 -14 ${RS+28} ${RS+28}">${rings}${axlines}${poly}${dots}</svg>`;
+}
+
+function renderRadars(){
+  const sortVal=document.getElementById('sortBy').value;
+  let indexed=MEDIA.map((m,i)=>({m,i}));
+  if(sortVal==='name') indexed.sort((a,b)=>a.m.name.localeCompare(b.m.name));
+  else if(sortVal==='cluster') indexed.sort((a,b)=>assignments[a.i]-assignments[b.i] || a.m.name.localeCompare(b.m.name));
+  else if(sortVal==='year') indexed.sort((a,b)=>a.m.year-b.m.year);
+  else{const ai=parseInt(sortVal);indexed.sort((a,b)=>b.m.vals[ai]-a.m.vals[ai] || a.m.name.localeCompare(b.m.name));}
+  document.getElementById('radarGrid').innerHTML=indexed.map(({m,i})=>{
+    const cc=CLUSTER_COLORS[assignments[i]%CLUSTER_COLORS.length];
+    return `<div class="rcard" style="border-color:${cc}">
+      <div class="rcard-name">${m.name}</div>
+      <div class="rcard-tag" style="color:${TAG_COLORS[m.tag]||'#888'}">${m.tag}</div>
+      ${radarSVG(m,cc)}
+    </div>`;
+  }).join('');
+}
+
+function renderClusterLegend(){
+  document.getElementById('clusterLegend').innerHTML=Array.from({length:K},(_,ci)=>{
+    const members=MEDIA.filter((_,i)=>assignments[i]===ci).map(m=>m.name).join(', ') || '—';
+    return `<span class="clabel"><span class="cdot" style="background:${CLUSTER_COLORS[ci%CLUSTER_COLORS.length]}"></span><strong>Cluster ${ci+1}:</strong> ${members}</span>`;
+  }).join('');
+}
+
+function seededRand(seed){
+  let s=seed>>>0;
+  return function(){s=(1664525*s+1013904223)>>>0;return s/4294967296;}
+}
+
+function renderForce(){
+  const W=760,H=420,rand=seededRand(761+K*97+MEDIA.length);
+  const nodes=MEDIA.map((m,i)=>({m,i,x:W/2+(rand()-.5)*260,y:H/2+(rand()-.5)*250,vx:0,vy:0}));
+  const pairs=[];
+  for(let a=0;a<nodes.length;a++) for(let b=a+1;b<nodes.length;b++) pairs.push({a,b,d:dist(MEDIA[a].vals,MEDIA[b].vals,activeAxisIndices())});
+  const maxD=Math.max(...pairs.map(p=>p.d));
+  function tick(){
+    nodes.forEach(n=>{n.vx*=0.58;n.vy*=0.58;});
+    nodes.forEach(n=>{n.vx+=(W/2-n.x)*0.0015;n.vy+=(H/2-n.y)*0.0015;});
+    pairs.forEach(({a,b,d})=>{
+      const na=nodes[a],nb=nodes[b],dx=nb.x-na.x,dy=nb.y-na.y,dd=Math.sqrt(dx*dx+dy*dy)||1;
+      const same=assignments[a]===assignments[b],normD=d/maxD;
+      const target=same?36+normD*60:100+normD*115;
+      const force=(dd-target)*0.038,fx=dx/dd*force,fy=dy/dd*force;
+      na.vx+=fx;na.vy+=fy;nb.vx-=fx;nb.vy-=fy;
+    });
+    for(let a=0;a<nodes.length;a++) for(let b=a+1;b<nodes.length;b++){
+      const na=nodes[a],nb=nodes[b],dx=nb.x-na.x,dy=nb.y-na.y,dd=Math.sqrt(dx*dx+dy*dy)||1;
+      const min=22;
+      if(dd<min){const f=(min-dd)*0.025,fx=dx/dd*f,fy=dy/dd*f;na.vx-=fx;na.vy-=fy;nb.vx+=fx;nb.vy+=fy;}
+    }
+    nodes.forEach(n=>{n.x=Math.max(35,Math.min(W-35,n.x+n.vx));n.y=Math.max(22,Math.min(H-22,n.y+n.vy));});
+  }
+  for(let i=0;i<650;i++) tick();
+  let html='';
+  pairs.forEach(({a,b,d})=>{
+    if(assignments[a]!==assignments[b])return;
+    const na=nodes[a],nb=nodes[b],op=Math.max(0.035,0.19-(d/maxD)*0.14);
+    html+=`<line x1="${na.x.toFixed(1)}" y1="${na.y.toFixed(1)}" x2="${nb.x.toFixed(1)}" y2="${nb.y.toFixed(1)}" stroke="${CLUSTER_COLORS[assignments[a]%CLUSTER_COLORS.length]}" stroke-width="0.7" opacity="${op}"/>`;
+  });
+  nodes.forEach(n=>{
+    const cc=CLUSTER_COLORS[assignments[n.i]%CLUSTER_COLORS.length];
+    html+=`<circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="7" fill="${cc}22" stroke="${cc}" stroke-width="1.2"/>`;
+    html+=`<text x="${n.x.toFixed(1)}" y="${(n.y+16).toFixed(1)}" text-anchor="middle" font-size="8" fill="${cc}">${n.m.name}</text>`;
+  });
+  document.getElementById('forceSvg').innerHTML=html;
+}
+
+let tableSortCol='year', tableSortAsc=true;
+function sortTable(col){
+  if(tableSortCol===col) tableSortAsc=!tableSortAsc;
+  else{tableSortCol=col;tableSortAsc=true;}
+  renderTable();
+}
+
+function axisValue(d,ai){ return d.vals[ai]; }
+
+function renderHead(){
+  const head=document.getElementById('dataHead');
+  const axisHeads=AXES.map((ax,i)=>`<th onclick="sortTable('${i}')" title="${ax.label}">${ax.short} <span class="sort-arrow" id="arr-${i}"></span></th>`).join('');
+  head.innerHTML=`<tr>
+    <th onclick="sortTable('name')">Media formation <span class="sort-arrow" id="arr-name"></span></th>
+    <th onclick="sortTable('tag')">Formation category <span class="sort-arrow" id="arr-tag"></span></th>
+    <th onclick="sortTable('modality')">Modality <span class="sort-arrow" id="arr-modality"></span></th>
+    <th onclick="sortTable('granularity')">Granularity <span class="sort-arrow" id="arr-granularity"></span></th>
+    <th onclick="sortTable('temporality')">Temporality <span class="sort-arrow" id="arr-temporality"></span></th>
+    <th onclick="sortTable('year')">Year <span class="sort-arrow" id="arr-year"></span></th>
+    <th onclick="sortTable('cluster')">Cluster <span class="sort-arrow" id="arr-cluster"></span></th>
+    ${axisHeads}
+    <th>Rationale</th>
+  </tr>`;
+}
+
+function renderTable(){
+  document.querySelectorAll('.sort-arrow').forEach(el=>el.textContent='');
+  const arrowEl=document.getElementById('arr-'+tableSortCol);
+  if(arrowEl) arrowEl.textContent=tableSortAsc?'▲':'▼';
+  let indexed=MEDIA_DATA.map((d,i)=>({d,i}));
+  indexed.sort((a,b)=>{
+    let va,vb;
+    if(tableSortCol==='name') {va=a.d.name;vb=b.d.name;return tableSortAsc?va.localeCompare(vb):vb.localeCompare(va);}
+    if(tableSortCol==='tag')  {va=a.d.tag;vb=b.d.tag;return tableSortAsc?va.localeCompare(vb):vb.localeCompare(va);}
+    if(tableSortCol==='modality') {va=a.d.modality;vb=b.d.modality;return tableSortAsc?va.localeCompare(vb):vb.localeCompare(va);}
+    if(tableSortCol==='granularity') {va=a.d.granularity;vb=b.d.granularity;return tableSortAsc?va.localeCompare(vb):vb.localeCompare(va);}
+    if(tableSortCol==='temporality') {va=a.d.temporality;vb=b.d.temporality;return tableSortAsc?va.localeCompare(vb):vb.localeCompare(va);}
+    if(tableSortCol==='year'){va=a.d.year;vb=b.d.year;}
+    else if(tableSortCol==='cluster'){va=assignments[a.i];vb=assignments[b.i];}
+    else{const ai=parseInt(tableSortCol);va=axisValue(a.d,ai);vb=axisValue(b.d,ai);}
+    return tableSortAsc?va-vb:vb-va;
+  });
+  const tbody=document.getElementById('tableBody');
+  tbody.innerHTML=indexed.map(({d,i})=>{
+    const cc=CLUSTER_COLORS[assignments[i]%CLUSTER_COLORS.length];
+    const yearStr=d.year<0?`${Math.abs(d.year)} BCE`:d.year;
+    const ci=assignments[i];
+    const vals=d.vals.map(v=>`<td class="num">${v}</td>`).join('');
+    return `<tr>
+      <td><strong>${d.name}</strong></td>
+      <td style="color:${TAG_COLORS[d.tag]||'#888'}">${d.tag}</td>
+      <td>${d.modality}</td>
+      <td>${d.granularity}</td>
+      <td>${d.temporality}</td>
+      <td class="year" title="${d.yearNote}">${yearStr} †</td>
+      <td class="num"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${cc};margin-right:4px;vertical-align:middle"></span>${ci+1}</td>
+      ${vals}
+      <td class="rationale">${d.rationale}</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderAxisLegend(){
+  const visible=activeAxisIndices();
+  document.getElementById('axisLegend').innerHTML=visible.map(i=>{
+    const ax=AXES[i];
+    const color=FAMILY_COLORS[ax.family] || '#888';
+    return `<span class="alabel"><span class="adot" style="background:${color}"></span>${ax.label}</span>`;
+  }).join('');
+  const table=document.getElementById('axisTable');
+  table.innerHTML='<thead><tr><th>Theoretical family</th><th>Axis</th><th>Low score</th><th>High score</th></tr></thead><tbody>'+visible.map(i=>{
+    const ax=AXES[i];
+    const color=FAMILY_COLORS[ax.family] || '#888';
+    return `<tr><td class="dim"><span class="adot" style="background:${color}"></span>${ax.family}</td><td><strong>${ax.label}</strong></td><td>${ax.low}</td><td>${ax.high}</td></tr>`;
+  }).join('')+'</tbody>';
+}
+
+function populateSortMenu(){
+  const select=document.getElementById('sortBy');
+  AXES.forEach((ax,i)=>{
+    const opt=document.createElement('option');
+    opt.value=String(i);
+    opt.textContent=ax.label.toLowerCase();
+    select.appendChild(opt);
+  });
+}
+
+function runAll(){
+  K=parseInt(document.getElementById('kSlider').value);
+  document.getElementById('kVal').textContent=K;
+  assignments=kmeans(MEDIA,K,150,activeAxisIndices());
+  renderAxisLegend();
+  renderRadars();
+  renderForce();
+  renderClusterLegend();
+  renderTable();
+}
+
+document.getElementById('kSlider').addEventListener('input',runAll);
+populateSortMenu();
+renderAxisLegend();
+renderHead();
+runAll();
+</script>
+</body>
+</html>

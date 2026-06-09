@@ -257,3 +257,49 @@ window.FORMATION_SCORES = {
       co_creation:10, collective_intelligence:7, remixable:10, spreadable:9, convergent:10 },
 
 };
+
+// ─────────────────────────────────────────────────────────────────────────────
+// FORMATION_META — formations-specific tags and descriptive metadata
+// tag: the analytical category used in the formations view (distinct from media.js tag)
+// modality / granularity / temporality: sourced from the original formations analysis
+// ─────────────────────────────────────────────────────────────────────────────
+
+window.FORMATION_META = {
+  cave_painting:      { tag:'inscriptive formation',        modality:'visual-spatial',           granularity:'atomic / short unit',   temporality:'asynchronous / on-demand' },
+  stele:              { tag:'inscriptive formation',        modality:'visual-textual',            granularity:'atomic / short unit',   temporality:'asynchronous / on-demand' },
+  scrolls:            { tag:'bounded textual formation',    modality:'textual',                   granularity:'extended / long-form',  temporality:'asynchronous / on-demand' },
+  scribed_codex:      { tag:'bounded textual formation',    modality:'textual',                   granularity:'extended / long-form',  temporality:'asynchronous / on-demand' },
+  epistolary:         { tag:'reciprocal correspondence',    modality:'textual',                   granularity:'mixed / serial',        temporality:'asynchronous / on-demand' },
+  poster_billboard:   { tag:'reproducible image circulation', modality:'visual-textual',          granularity:'atomic / short unit',   temporality:'asynchronous / on-demand' },
+  photography:        { tag:'reproducible image circulation', modality:'visual',                  granularity:'atomic / short unit',   temporality:'asynchronous / on-demand' },
+  printed_book:       { tag:'bounded textual formation',    modality:'textual',                   granularity:'extended / long-form',  temporality:'asynchronous / on-demand' },
+  newspaper:          { tag:'reproducible public press',    modality:'textual-visual',            granularity:'mixed / serial',        temporality:'asynchronous / on-demand' },
+  print_magazines:    { tag:'reproducible public press',    modality:'textual-visual',            granularity:'mixed / serial',        temporality:'asynchronous / on-demand' },
+  comic_graphic:      { tag:'reproducible public press',    modality:'visual-textual',            granularity:'mixed / serial',        temporality:'asynchronous / on-demand' },
+  live_theatre:       { tag:'live co-presence',             modality:'embodied-audiovisual',      granularity:'mixed / serial',        temporality:'synchronous / live'        },
+  live_concert:       { tag:'live co-presence',             modality:'embodied-aural',            granularity:'mixed / serial',        temporality:'synchronous / live'        },
+  exhibition:         { tag:'curated spatial sphere',       modality:'spatial-multimodal',        granularity:'mixed / serial',        temporality:'hybrid / serial'           },
+  live_broadcast:     { tag:'broadcast formation',          modality:'audiovisual',               granularity:'mixed / serial',        temporality:'synchronous / live'        },
+  feature_film:       { tag:'curated spatial sphere',       modality:'audiovisual',               granularity:'mixed / serial',        temporality:'asynchronous / on-demand' },
+  tv_series:          { tag:'broadcast formation',          modality:'audiovisual',               granularity:'extended / long-form',  temporality:'hybrid / serial'           },
+  videotapes:         { tag:'recorded media',               modality:'audiovisual',               granularity:'mixed / serial',        temporality:'asynchronous / on-demand' },
+  radio:              { tag:'broadcast formation',          modality:'aural',                     granularity:'mixed / serial',        temporality:'synchronous / live'        },
+  music_album:        { tag:'recorded media',               modality:'aural',                     granularity:'mixed / serial',        temporality:'asynchronous / on-demand' },
+  podcast:            { tag:'networked recorded media',     modality:'aural-linguistic',          granularity:'mixed / serial',        temporality:'asynchronous / on-demand' },
+  telephone:          { tag:'reciprocal telecommunication', modality:'aural-linguistic',          granularity:'atomic / short unit',   temporality:'synchronous / live'        },
+  sms:                { tag:'reciprocal telecommunication', modality:'textual',                   granularity:'atomic / short unit',   temporality:'asynchronous / on-demand' },
+  email:              { tag:'reciprocal correspondence',    modality:'textual',                   granularity:'mixed / serial',        temporality:'asynchronous / on-demand' },
+  blog_web:           { tag:'networked publishing',         modality:'textual-multimodal',        granularity:'mixed / serial',        temporality:'asynchronous / on-demand' },
+  wiki:               { tag:'networked knowledge commons',  modality:'textual-multimodal',        granularity:'mixed / serial',        temporality:'asynchronous / on-demand' },
+  forum:              { tag:'networked community',          modality:'textual',                   granularity:'mixed / serial',        temporality:'asynchronous / on-demand' },
+  social_media:       { tag:'algorithmic platform',         modality:'multimodal',                granularity:'atomic / short unit',   temporality:'asynchronous / on-demand' },
+  image_memes:        { tag:'algorithmic circulation',      modality:'visual-textual',            granularity:'atomic / short unit',   temporality:'asynchronous / on-demand' },
+  tiktok:             { tag:'algorithmic platform',         modality:'audiovisual',               granularity:'atomic / short unit',   temporality:'asynchronous / on-demand' },
+  streaming_platform: { tag:'algorithmic platform',         modality:'audiovisual-multimodal',    granularity:'mixed / serial',        temporality:'asynchronous / on-demand' },
+  video_game:         { tag:'ludic world',                  modality:'computational-multimodal',  granularity:'extended / long-form',  temporality:'asynchronous / on-demand' },
+  livestream_chat:    { tag:'live platform',                modality:'audiovisual-textual',       granularity:'mixed / serial',        temporality:'synchronous / live'        },
+  tabletop_rpg:       { tag:'ludic world',                  modality:'embodied-linguistic',       granularity:'extended / long-form',  temporality:'synchronous / live'        },
+  mmo:                { tag:'ludic world',                  modality:'computational-multimodal',  granularity:'extended / long-form',  temporality:'synchronous / live'        },
+  ar_vr:              { tag:'immersive world',              modality:'immersive-multimodal',      granularity:'mixed / serial',        temporality:'hybrid / serial'           },
+  generative_ai:      { tag:'generative interface',         modality:'computational-linguistic',  granularity:'mixed / serial',        temporality:'asynchronous / on-demand' },
+};
